@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "date_reference": "2026-12-20",
+  "note": "Attendus publics et verifiables, etablis a partir de la mesure des sources du 20/12/2026. Chaque attendu est un couple (source_id, trouve|absent). Rejouable sous Tor par `osint.py evaluer`.",
+  "cas": [
+    {
+      "id": "pseudo-torvalds",
+      "module": "username",
+      "cible": "torvalds",
+      "attendus": {
+        "github": "trouve",
+        "keybase": "trouve",
+        "launchpad": "trouve",
+        "mastodon": "trouve",
+        "dockerhub": "trouve",
+        "huggingface": "trouve",
+        "telegram": "trouve",
+        "crates": "absent"
+      }
+    },
+    {
+      "id": "pseudo-negatif",
+      "module": "username",
+      "cible": "zzqqxxyy2026",
+      "attendus": {
+        "github": "absent",
+        "gitlab": "absent",
+        "codeberg": "absent",
+        "keybase": "absent",
+        "launchpad": "absent",
+        "mastodon": "absent",
+        "dockerhub": "absent",
+        "huggingface": "absent",
+        "crates": "absent",
+        "bluesky": "absent",
+        "stackexchange": "absent",
+        "telegram": "absent",
+        "steam": "absent",
+        "youtube": "absent"
+      }
+    },
+    {
+      "id": "domaine-example",
+      "module": "domaine",
+      "cible": "example.com",
+      "attendus": {
+        "doh": "trouve",
+        "rdap": "trouve",
+        "ct": "trouve",
+        "wayback": "trouve"
+      }
+    },
+    {
+      "id": "ip-cloudflare",
+      "module": "ip",
+      "cible": "1.1.1.1",
+      "attendus": {
+        "rdap": "trouve",
+        "doh": "trouve",
+        "ripe": "trouve"
+      }
+    },
+    {
+      "id": "nom-linus-torvalds",
+      "module": "nom",
+      "cible": "Linus Torvalds",
+      "attendus": {
+        "wikidata": "trouve",
+        "wikipedia": "trouve"
+      }
+    },
+    {
+      "id": "email-torvalds",
+      "module": "email",
+      "cible": "torvalds@linux-foundation.org",
+      "attendus": {
+        "gravatar": "trouve",
+        "doh": "trouve"
+      }
+    }
+  ]
+}
