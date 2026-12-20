@@ -130,6 +130,38 @@ Ne jamais écrire « n'existe pas » : écrire « aucun résultat à la date X �
 - L'utilisateur reste responsable de l'usage qu'il fait des résultats et du
   respect du droit applicable (RGPD et équivalents).
 
+## Utilisation comme skill d'agent
+
+Le fichier `SKILL.md` suit la convention **Agent Skills** (frontmatter YAML
+`name` + `description`, consignes en Markdown) : le dossier peut être déposé tel
+quel dans le répertoire de skills d'un runtime d'agent qui lit ce format — par
+exemple **ARTEX**, qui charge chaque skill depuis `<skills>/<nom>/SKILL.md` et
+expose ses scripts à l'agent.
+
+Ce qu'un runtime doit fournir :
+
+| Exigence | Détail |
+|---|---|
+| Python 3 | ≥ 3.10, bibliothèque standard seule (aucun `pip install`) |
+| Réseau | un proxy SOCKS5 local joignable (Tor) ; `OSINT_SOCKS=hôte:port` pour changer de port |
+| Droits | aucun : ni root, ni port privilégié, ni écriture hors du dossier `--out` |
+| Écriture | un dossier inscriptible pour `--out` (par défaut : dossier courant) |
+
+Dans `SKILL.md`, `${SKILL_DIR}` désigne la racine du dossier du pack (celui qui
+contient `SKILL.md`, `scripts/`, `reference/`). L'agent appelle simplement :
+
+```bash
+python3 ${SKILL_DIR}/scripts/osint.py verifier
+```
+
+puis suit les consignes du fichier : `--finalite` obligatoire, `--compact` pour
+la sortie lue par le modèle, états normalisés à lire avant d'interpréter, aucun
+`curl`/`nmap` en remplacement (cela sortirait du tunnel Tor).
+
+Limite à connaître : un runtime **hébergé** qui n'offre pas de proxy SOCKS5 local
+joignable ne peut pas exécuter les modules réseau — le pack échoue alors
+proprement (fail-closed, code retour 2) au lieu de fuiter en direct.
+
 ## Structure du dépôt
 
 ```
